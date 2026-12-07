@@ -1,0 +1,82 @@
+lfm3-1.7b-causalcot-deepseek-4500-bal (BF16, contexto 65536) em http://192.168.100.23:1234: 900 questões, 0 já feitas, 900 pendentes; reasoning default; temperatura 0.0; max_tokens 8000
+  [50/900]
+  [100/900]
+  [150/900]
+  [200/900]
+  [250/900]
+  [300/900]
+  [350/900]
+  [400/900]
+  [450/900]
+  [500/900]
+  [550/900]
+  [600/900]
+  [650/900]
+  [700/900]
+  [750/900]
+  [800/900]
+  [850/900]
+  [900/900]
+{
+  "model": "lfm3-1.7b-causalcot-deepseek-4500-bal",
+  "url": "http://192.168.100.23:1234",
+  "quantization": "BF16",
+  "prompt": "só a pergunta",
+  "effort": "default",
+  "temperature": 0.0,
+  "max_tokens": 8000,
+  "questoes": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 284,
+    "acuracia": 0.9466666666666667
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 287,
+    "acuracia": 0.9566666666666667
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 248,
+    "acuracia": 0.8266666666666667
+  },
+  "total": {
+    "n": 900,
+    "acertos": 819,
+    "acuracia": 0.91
+  },
+  "predicoes": {
+    "yes": 414,
+    "no": 481,
+    "None": 5
+  },
+  "sem_resposta_legivel": [
+    13568,
+    2729,
+    6896,
+    11629,
+    20377
+  ],
+  "truncadas": [
+    13568,
+    2729,
+    6896,
+    11629,
+    20377
+  ],
+  "reasoning_tokens_total": 569723,
+  "por_query_type": {
+    "ate": 0.9771,
+    "backadj": 0.9677,
+    "collider_bias": 0.6429,
+    "correlation": 0.9242,
+    "ett": 0.8705,
+    "exp_away": 1.0,
+    "marginal": 0.9608,
+    "nde": 0.8226,
+    "nie": 0.7677
+  }
+}

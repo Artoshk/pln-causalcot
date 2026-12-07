@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.cache/
+.envrc
+
+# Resultados brutos ficam locais; só o relatório é versionado.
+results/*
+!results/RESULTADOS.md
+data/cladder_original
+fine-tuning/treino_1500/agentes/respostas

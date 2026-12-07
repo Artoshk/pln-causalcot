@@ -1,0 +1,46 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "effort": "none",
+  "temperature": null,
+  "max_tokens": 256,
+  "questoes": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 191,
+    "acuracia": 0.6366666666666667
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 171,
+    "acuracia": 0.57
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 162,
+    "acuracia": 0.54
+  },
+  "total": {
+    "n": 900,
+    "acertos": 524,
+    "acuracia": 0.5822222222222222
+  },
+  "predicoes": {
+    "no": 677,
+    "yes": 220,
+    "None": 3
+  },
+  "sem_resposta_legivel": [
+    7809,
+    733,
+    7595
+  ],
+  "truncadas": [
+    7809,
+    733,
+    7595
+  ],
+  "custo_total": 0.0245016,
+  "reasoning_tokens_total": 0
+}

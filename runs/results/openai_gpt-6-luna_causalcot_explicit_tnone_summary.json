@@ -1,0 +1,98 @@
+{
+  "model": "openai/gpt-6-luna",
+  "condition": "explicit",
+  "effort": "none",
+  "temperature": null,
+  "max_tokens": [
+    4000,
+    256
+  ],
+  "questoes_selecionadas": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 268,
+    "acuracia": 0.8933333333333333
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 230,
+    "acuracia": 0.7666666666666667
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 198,
+    "acuracia": 0.66
+  },
+  "total": {
+    "n": 900,
+    "acertos": 696,
+    "acuracia": 0.7733333333333333
+  },
+  "predicoes": {
+    "yes": 276,
+    "no": 623,
+    "None": 1
+  },
+  "sem_resposta_legivel": [
+    14422
+  ],
+  "sem_mapping": [
+    2746,
+    3000,
+    7340,
+    7809,
+    12304,
+    13831,
+    708,
+    1066,
+    1186,
+    2190,
+    2920,
+    1988,
+    8854,
+    8902,
+    12743,
+    12883,
+    13775,
+    13882,
+    13930,
+    15410,
+    15497,
+    15508,
+    15342,
+    15707,
+    2729,
+    15388,
+    15669
+  ],
+  "truncadas": [
+    6892
+  ],
+  "grafo": {
+    "exato_n": 861,
+    "exato_taxa": 0.9566666666666667,
+    "shd_media": 0.04777777777777778,
+    "edge_f1_medio": 0.9932996632996633,
+    "matriz_grafo_resposta": {
+      "grafo_certo_resp_certa": 669,
+      "grafo_errado_resp_certa": 27,
+      "grafo_certo_resp_errada": 192,
+      "ambos_errados": 12
+    }
+  },
+  "tokens": {
+    "prompt_medio": 1850.0,
+    "completion_medio": 362.9,
+    "completion_min": 194,
+    "completion_max": 4005,
+    "reasoning_tokens_total": 0
+  },
+  "custo": {
+    "total_executado": 0.34549,
+    "medio_por_questao": 0.000384,
+    "estimado_900": 0.3455,
+    "estimado_restante": 0.0
+  }
+}

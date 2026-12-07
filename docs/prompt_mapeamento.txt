@@ -1,0 +1,73 @@
+CLADDER — 900 exemplos e prompt de mapeamento
+Preparado em 31/10/2026.
+
+CONJUNTO DE DADOS
+Os arquivos cladder_900.json e cladder_900.csv contêm as mesmas 900 questões
+selecionadas no experimento: 300 de associação (rung 1), 300 de intervenção
+(rung 2) e 300 contrafactuais (rung 3). A ordem segue a lista de question_id
+arquivada no projeto. A seleção corresponde às primeiras 300 questões de
+cada rung na ordem do dataset utilizado.
+
+Os campos originais das questões foram preservados no JSON, incluindo meta,
+answer e reasoning. Os textos permanecem em inglês. Há gabarito em todas as
+900 questões e reasoning de referência disponível em 745. Nos demais 155
+casos, a ausência é preservada; as colunas correspondentes ficam vazias no CSV.
+
+Campos reunidos dos metadados para tornar cada exemplo independente:
+- background: descrição do cenário causal.
+- canonical_mapping: nomes das variáveis associados aos rótulos X, Y e Vn.
+- mapping_details: texto exato de mapeamento inserido no Step 1 do experimento.
+- gold_graph: estrutura de referência do grafo, obtida dos metadados originais.
+
+O CSV usa UTF-8 com BOM e vírgula como separador. Cada linha lógica representa
+uma questão. Textos com quebras de linha ou vírgulas são delimitados por aspas.
+Ao importar em uma planilha, selecione UTF-8 e o delimitador vírgula.
+canonical_mapping, reasoning_json e meta_json contêm JSON serializado.
+reasoning_available indica se há raciocínio de referência no registro original.
+As colunas reasoning_stepN e reasoning_end facilitam a leitura desse conteúdo.
+
+Para compor a entrada da questão, os campos são background, given_info e
+question. answer, reasoning e gold_graph são referências para avaliação.
+
+PROMPT DE MAPEAMENTO UTILIZADO
+O mapeamento específico é obtido dos metadados do exemplo. Ele é fornecido
+ao modelo no Step 1. Os dois trechos abaixo foram extraídos do código usado
+no experimento, preservando o texto original em inglês.
+
+O Mapping Rulebook entra antes do background, após o cabeçalho do rung quando
+esse cabeçalho é usado. O Step 1 entra no bloco CausalCoT após a apresentação
+do cenário, das informações e da pergunta.
+
+=== INÍCIO DO MAPPING RULEBOOK ===
+### Mapping Rulebook
+1. Identify every distinct variable named in the background text. You must reuse the exact count—no hidden or invented nodes.
+2. Assign canonical labels:
+   - `X`: the intervention/treatment cause under study.
+   - `Y`: the ultimate outcome/effect.
+   - `V1`: only if there is a common cause of both X and Y (confounder).
+   - `V2`: only if there is a mediator on the path from X to Y.
+   - `V3`: only if there is a collider that is an effect of X and/or Y.
+3. Each canonical label must map to exactly one textual variable, and vice-versa.
+4. Graph edges may only connect the canonical labels and must reflect the stated causal directed relations. No edge may reference a variable absent from the background.
+=== FIM DO MAPPING RULEBOOK ===
+
+=== INÍCIO DO TEMPLATE DO STEP 1 ===
+Step 1) Extract the causal graph: Use the canonical mapping provided here: {mapping_details}. Start by writing it exactly as `Mapping: ...` and keep only the canonical labels (X, Y, V1, V2, V3). Immediately after that line, describe the causal graph with edges denoted in "var1 -> var2" format, ensuring every node is one of the canonical labels.
+=== FIM DO TEMPLATE DO STEP 1 ===
+
+No template, substitua {mapping_details} pelo campo mapping_details da questão.
+Exemplo para question_id=23:
+X=husband; Y=alarm clock; V2=wife
+
+ORIGEM E IDENTIFICAÇÃO
+Benchmark original: https://github.com/causalNLP/cladder
+Artigo original: https://arxiv.org/abs/2312.04350
+Experimento: https://github.com/luancaarvalho/pln_rlvr (branch cladder-replicate)
+Seleção: question_ids_fixed_split_rung300.json
+Prompt: cladder_replicate/evaluate_cladder_fixed_split.py
+
+SHA-256 dos arquivos de origem usados nesta extração:
+cladder-v1-questions.json: ebeadd94c1a422a056d3a980729ab2a6982e1e2a00467175a6b1aa8ce479c687
+cladder-v1-meta-models.json: f288ed9046a1ef5e39c0dbf6b971b8a3a485887130b7831dc5da4fe2af5d64b5
+question_ids_fixed_split_rung300.json: 32d37b2873ffc7adc5bead2af29ab39fc15d151622818d8c6c9d0790777193fc
+evaluate_cladder_fixed_split.py: 70bec5e10cad7c292dd99dcbc76e07cab9b02253f07344c9554bb5d56dc03322

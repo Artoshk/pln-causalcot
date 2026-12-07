@@ -1,0 +1,57 @@
+{
+  "model": "openai/gpt-6-luna",
+  "condition": "implicit",
+  "effort": "none",
+  "questoes_selecionadas": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 287,
+    "acuracia": 0.9566666666666667
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 254,
+    "acuracia": 0.8466666666666667
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 210,
+    "acuracia": 0.7
+  },
+  "total": {
+    "n": 900,
+    "acertos": 751,
+    "acuracia": 0.8344444444444444
+  },
+  "predicoes": {
+    "no": 591,
+    "yes": 309
+  },
+  "grafo": {
+    "exato_n": 870,
+    "exato_taxa": 0.9666666666666667,
+    "shd_media": 0.03333333333333333,
+    "edge_f1_medio": 0.9963860830527497,
+    "matriz_grafo_resposta": {
+      "grafo_certo_resp_certa": 729,
+      "grafo_errado_resp_certa": 22,
+      "grafo_certo_resp_errada": 141,
+      "ambos_errados": 8
+    }
+  },
+  "tokens": {
+    "prompt_medio": 805.6,
+    "completion_medio": 350.5,
+    "completion_min": 246,
+    "completion_max": 747,
+    "reasoning_tokens_total": 0
+  },
+  "custo": {
+    "total_executado": 0.23021,
+    "medio_por_questao": 0.000256,
+    "estimado_900": 0.2302,
+    "estimado_restante": 0.0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "lfm3-1.7b-causalcot",
+  "url": "http://192.168.100.23:1234",
+  "quantization": "BF16",
+  "prompt": "só a pergunta",
+  "effort": "default",
+  "temperature": 0.0,
+  "max_tokens": 8000,
+  "questoes": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 256,
+    "acuracia": 0.8533333333333334
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 266,
+    "acuracia": 0.8866666666666667
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 218,
+    "acuracia": 0.7266666666666667
+  },
+  "total": {
+    "n": 900,
+    "acertos": 740,
+    "acuracia": 0.8222222222222222
+  },
+  "predicoes": {
+    "yes": 446,
+    "no": 454
+  },
+  "sem_resposta_legivel": [],
+  "truncadas": [],
+  "reasoning_tokens_total": 282388,
+  "por_query_type": {
+    "ate": 0.9084,
+    "backadj": 0.8903,
+    "collider_bias": 0.6429,
+    "correlation": 0.9242,
+    "ett": 0.7698,
+    "exp_away": 1.0,
+    "marginal": 0.7778,
+    "nde": 0.6774,
+    "nie": 0.697
+  }
+}

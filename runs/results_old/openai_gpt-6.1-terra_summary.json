@@ -1,0 +1,32 @@
+{
+  "model": "openai/gpt-6.1-terra",
+  "questoes": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 264,
+    "acuracia": 0.88
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 281,
+    "acuracia": 0.9366666666666666
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 249,
+    "acuracia": 0.83
+  },
+  "total": {
+    "n": 900,
+    "acertos": 794,
+    "acuracia": 0.8822222222222222
+  },
+  "predicoes": {
+    "yes": 406,
+    "no": 494
+  },
+  "custo_total": 0.208057,
+  "reasoning_tokens_total": 0
+}

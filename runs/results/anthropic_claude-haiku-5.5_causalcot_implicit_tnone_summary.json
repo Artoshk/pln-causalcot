@@ -1,0 +1,65 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "condition": "implicit",
+  "effort": "none",
+  "temperature": null,
+  "max_tokens": [
+    4000,
+    256
+  ],
+  "questoes_selecionadas": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 287,
+    "acuracia": 0.9566666666666667
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 276,
+    "acuracia": 0.92
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 253,
+    "acuracia": 0.8433333333333334
+  },
+  "total": {
+    "n": 900,
+    "acertos": 816,
+    "acuracia": 0.9066666666666666
+  },
+  "predicoes": {
+    "yes": 432,
+    "no": 468
+  },
+  "sem_resposta_legivel": [],
+  "sem_mapping": [],
+  "truncadas": [],
+  "grafo": {
+    "exato_n": 863,
+    "exato_taxa": 0.9588888888888889,
+    "shd_media": 0.08444444444444445,
+    "edge_f1_medio": 0.9837309048975715,
+    "matriz_grafo_resposta": {
+      "grafo_certo_resp_certa": 787,
+      "grafo_errado_resp_certa": 29,
+      "grafo_certo_resp_errada": 76,
+      "ambos_errados": 8
+    }
+  },
+  "tokens": {
+    "prompt_medio": 2709.9,
+    "completion_medio": 816.2,
+    "completion_min": 384,
+    "completion_max": 1723,
+    "reasoning_tokens_total": 0
+  },
+  "custo": {
+    "total_executado": 0.611188,
+    "medio_por_questao": 0.000679,
+    "estimado_900": 0.6112,
+    "estimado_restante": 0.0
+  }
+}

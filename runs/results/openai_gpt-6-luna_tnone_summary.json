@@ -1,0 +1,37 @@
+{
+  "model": "openai/gpt-6-luna",
+  "effort": "none",
+  "temperature": null,
+  "max_tokens": 256,
+  "questoes": 900,
+  "respondidas": 900,
+  "falhas": [],
+  "rung 1": {
+    "n": 300,
+    "acertos": 183,
+    "acuracia": 0.61
+  },
+  "rung 2": {
+    "n": 300,
+    "acertos": 171,
+    "acuracia": 0.57
+  },
+  "rung 3": {
+    "n": 300,
+    "acertos": 185,
+    "acuracia": 0.6166666666666667
+  },
+  "total": {
+    "n": 900,
+    "acertos": 539,
+    "acuracia": 0.5988888888888889
+  },
+  "predicoes": {
+    "no": 615,
+    "yes": 285
+  },
+  "sem_resposta_legivel": [],
+  "truncadas": [],
+  "custo_total": 0.0154952,
+  "reasoning_tokens_total": 0
+}
