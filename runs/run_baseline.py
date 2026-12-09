@@ -145,7 +145,7 @@ def post(body, key, timeout, retries=6):
         time.sleep(wait)
 
 
-def chat(messages, model, effort, temperature, key, timeout, max_tokens=None):
+def chat(messages, model, effort, temperature, key, timeout, max_tokens=None, provider=None):
     """Uma chamada de chat em texto livre. Devolve (texto, finish_reason, uso, resposta)."""
     body = {
         "model": model,
@@ -155,6 +155,9 @@ def chat(messages, model, effort, temperature, key, timeout, max_tokens=None):
         # (temperature e reasoning); nada é descartado em silêncio.
         "provider": {"require_parameters": True},
     }
+    if provider:
+        # Provedor fixo, sem fallback: todas as respostas da mesma quantização.
+        body["provider"].update({"only": [provider], "allow_fallbacks": False})
     if temperature is not None:
         body["temperature"] = temperature
     if max_tokens is not None:
@@ -176,12 +179,13 @@ def build_prompt(row):
     return f"{row['question']}\n\n{YES_NO_INSTRUCTION}"
 
 
-def ask(row, model, effort, temperature, key, timeout, max_tokens):
+def ask(row, model, effort, temperature, key, timeout, max_tokens, provider=None):
     content, finish, usage, data = chat(
         [{"role": "user", "content": build_prompt(row)}],
-        model, effort, temperature, key, timeout, max_tokens)
+        model, effort, temperature, key, timeout, max_tokens, provider)
     return {"question_id": row["question_id"], "model": model, "effort": effort,
             "temperature": temperature, "max_tokens": max_tokens,
+            "provider_requested": provider,
             "prediction": parse_yes_no(content), "raw": content, "finish_reason": finish,
             "provider": data.get("provider"), "resolved_model": data.get("model"),
             "generation_id": data.get("id"), **usage}
@@ -254,6 +258,9 @@ def main():
     parser.add_argument("--max-tokens", type=int,
                         help=f"limite de saída (padrão: {MAX_TOKENS['none']} sem reasoning, "
                              f"{REASONING_MAX_TOKENS} com reasoning)")
+    parser.add_argument("--provider",
+                        help="provedor do OpenRouter, sem fallback (p.ex. deepinfra/fp8); "
+                             "padrão: o roteamento do OpenRouter")
     args = parser.parse_args()
     if args.parallel <= 0 or (args.limit is not None and args.limit <= 0):
         parser.error("parallel e limit devem ser positivos")
@@ -270,18 +277,20 @@ def main():
     rows = json.loads(args.questions.read_text(encoding="utf-8"))[:args.limit]
     args.output.mkdir(parents=True, exist_ok=True)
     stem = (args.model.replace("/", "_") + ("" if effort == "none" else f"_{effort}")
-            + temperature_tag(args.temperature))
+            + temperature_tag(args.temperature)
+            + ("" if not args.provider else "_" + args.provider.replace("/", "_")))
     out_path = args.output / f"{stem}.jsonl"
     done = {r["question_id"] for r in load_jsonl(out_path)}
     pending = [r for r in rows if r["question_id"] not in done]
     print(f"{args.model}: {len(rows)} questões, {len(done)} já feitas, {len(pending)} pendentes; "
           f"{args.parallel} em paralelo; reasoning {effort}; temperatura {args.temperature}; "
-          f"max_tokens {max_tokens}", flush=True)
+          f"max_tokens {max_tokens}; provedor {args.provider or 'roteamento do OpenRouter'}",
+          flush=True)
 
     lock, failures = threading.Lock(), []
     with out_path.open("a", encoding="utf-8") as stream, ThreadPoolExecutor(args.parallel) as pool:
         futures = {pool.submit(ask, row, args.model, effort, args.temperature, key, args.timeout,
-                               max_tokens): row
+                               max_tokens, args.provider): row
                    for row in pending}
         for count, future in enumerate(as_completed(futures), 1):
             qid = futures[future]["question_id"]
@@ -298,7 +307,7 @@ def main():
     ids = {r["question_id"] for r in rows}
     records = [r for r in load_jsonl(out_path) if r["question_id"] in ids]
     summary = {"model": args.model, "effort": effort, "temperature": args.temperature,
-               "max_tokens": max_tokens, "questoes": len(rows), "respondidas": len(records),
+               "max_tokens": max_tokens, "provider": args.provider, "questoes": len(rows), "respondidas": len(records),
                "falhas": failures, **report(records, args.gold)}
     (args.output / f"{stem}_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
